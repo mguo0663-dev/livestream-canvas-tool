@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+@source "../..";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --font-sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}
+
+@font-face {
+  font-family: 'FZRuiZHJW_Cu';
+  src: url('/fonts/FZRuiZHJW_Cu.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FZRuiZHJW_Zhong';
+  src: url('/fonts/FZRuiZHJW_Zhong.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #111827;
+}
+
+body {
+  @apply font-sans;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Dot pattern background for canvas area */
+.bg-dot-area {
+  background-color: #F2F4F8;
+  background-image: radial-gradient(#E1E6ED 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Select default styles removal */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+/* AI生成闪光动画 */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* 生成中卡片渐变描边动画 */
+@keyframes gradient-border-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gen-card-border {
+  position: relative;
+  background: linear-gradient(90deg, #6F9BFF, #B5ACFF, #6F9BFF);
+  background-size: 200% 200%;
+  animation: gradient-border-spin 2s linear infinite;
+  padding: 1.5px;
+  border-radius: 9px;
+}
+
+.gen-card-border > .gen-card-inner {
+  background: #fff;
+  border-radius: 7.5px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 生成中星星呼吸动画 */
+@keyframes star-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-star-breathe {
+  animation: star-breathe 1.4s ease-in-out infinite;
+}
